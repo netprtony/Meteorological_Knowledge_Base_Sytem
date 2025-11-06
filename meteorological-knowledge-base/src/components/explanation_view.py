@@ -1,13 +1,24 @@
 import streamlit as st
 from utils.translations import get_translation as translate
-
+from weather_inference_engine import ExplanationModule
 def display_explanation(data, mode="forward"):
-    """Hiển thị giải thích chi tiết về quá trình suy diễn"""
-    
     if mode == "forward":
-        display_forward_explanation(data)
-    else:
-        display_backward_explanation(data)
+        st.markdown("### 🧩 Chuỗi suy diễn tiến")
+        if not data:
+            st.info("Không có quy tắc nào được áp dụng.")
+        else:
+            for fact, rule_id in data:
+                st.markdown(f"- **{rule_id}** → Suy ra `{fact}`")
+    else:  # backward
+        st.markdown("### 🔎 Giải thích suy diễn lùi")
+        if not data:
+            st.info("Không có dữ liệu giải thích.")
+            return
+        if isinstance(data, dict):  # ✅ proof dict
+            text = ExplanationModule.render_backward_explanation(data)
+            st.code(text)
+        elif isinstance(data, str):
+            st.code(data)
 
 def display_forward_explanation(applied_rules):
     """Giải thích cho forward chaining"""

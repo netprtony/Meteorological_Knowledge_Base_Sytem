@@ -374,6 +374,7 @@ class InferenceEngine:
         return False, {
             'goal': goal, 
             'tried_rules': len(supporting_rules),
+            'failed_antecedent': goal,
             'depth': depth
         }
 
@@ -530,7 +531,7 @@ if __name__ == '__main__':
     
     # Test backward chaining
     print('\n=== SUY DIỄN LÙI ===')
-    goal_result = system.prove_goal('likely_rain', measurements)
+    goal_result = system.prove_goal('thunderstorm_potential', measurements)
     print(f'Mục tiêu: {goal_result["goal"]}')
     print(f'Kết quả: {goal_result["satisfied"]}')
     print(goal_result['explanation'])

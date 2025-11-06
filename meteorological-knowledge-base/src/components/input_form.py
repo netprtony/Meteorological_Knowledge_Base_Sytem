@@ -15,14 +15,15 @@ def input_form() -> Dict[str, Any]:
             translate("pressure_hpa"), 
             min_value=950.0, 
             max_value=1050.0, 
-            value=1013.0,
+            value=1002.0,
             step=1.0
         )
     with col2:
         measurements['pressure_trend'] = st.selectbox(
             translate("pressure_trend"),
             ['steady', 'falling', 'rising'],
-            format_func=lambda x: translate(f"trend_{x}")
+            index=['steady', 'falling', 'rising'].index('falling'),
+            format_func=lambda x: translate(f"trend_{x}"),
         )
     
     # Nhiệt độ
@@ -33,7 +34,7 @@ def input_form() -> Dict[str, Any]:
             translate("temp_c"),
             min_value=-50.0,
             max_value=50.0,
-            value=20.0,
+            value=25.0,
             step=0.5
         )
     with col2:
@@ -41,7 +42,7 @@ def input_form() -> Dict[str, Any]:
             translate("dew_point_c"),
             min_value=-50.0,
             max_value=50.0,
-            value=15.0,
+            value=22.0,
             step=0.5
         )
     with col3:
@@ -49,7 +50,7 @@ def input_form() -> Dict[str, Any]:
             translate("temp_change_6h"),
             min_value=-20.0,
             max_value=20.0,
-            value=0.0,
+            value=-3.0,
             step=0.5
         )
     
@@ -61,7 +62,7 @@ def input_form() -> Dict[str, Any]:
             translate("humidity_pct"),
             min_value=0,
             max_value=100,
-            value=60
+            value=85
         )
     with col2:
         measurements['wind_speed_mps'] = st.number_input(
@@ -75,6 +76,7 @@ def input_form() -> Dict[str, Any]:
     measurements['wind_dir'] = st.selectbox(
         translate("wind_dir"),
         ['north', 'south', 'east', 'west', 'sea', 'onshore'],
+        index=['north', 'south', 'east', 'west', 'sea', 'onshore'].index('sea'),
         format_func=lambda x: translate(f"wind_{x}")
     )
     
@@ -86,12 +88,13 @@ def input_form() -> Dict[str, Any]:
             translate("cloud_cover_pct"),
             min_value=0,
             max_value=100,
-            value=30
+            value=60
         )
     with col2:
         measurements['time_of_day'] = st.radio(
             translate("time_of_day"),
             ['day', 'night'],
+            index=['day', 'night'].index('day'),
             format_func=lambda x: translate(f"time_{x}")
         )
     
@@ -117,7 +120,7 @@ def input_form() -> Dict[str, Any]:
                 translate("lift"),
                 min_value=0.0,
                 max_value=5.0,
-                value=0.0,
+                value=1.2,
                 step=0.1
             )
         

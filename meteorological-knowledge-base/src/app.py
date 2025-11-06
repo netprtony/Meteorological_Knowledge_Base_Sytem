@@ -30,11 +30,13 @@ def main():
     # Main content layout
     col1, col2 = st.columns([1, 1])
 
+    # Input section
     with col1:
         st.header("📝 Dữ liệu đầu vào")
         measurements = input_form()
 
         # Goal selection for backward chaining
+        goal = None
         if mode == "Suy diễn lùi":
             st.markdown("---")
             st.header("🎯 Chọn mục tiêu")
@@ -55,15 +57,12 @@ def main():
                 options=list(goal_options.keys()),
                 format_func=lambda x: goal_options[x]
             )
-            
-            prove_button = st.button(
-                "🔍 Chứng minh",
-                type="primary",
-                use_container_width=True
-            )
 
+    # Results section
     with col2:
-        if measurements:
+        if not measurements:
+            st.info("👈 Vui lòng nhập dữ liệu đầu vào để bắt đầu phân tích")
+        else:
             with st.spinner("🔄 Đang xử lý dữ liệu..."):
                 # Process measurements
                 result = system.analyze(measurements)
@@ -82,7 +81,7 @@ def main():
 
                 st.markdown("---")
 
-                # Forward chaining results
+                # Forward chaining mode
                 if mode == "Suy diễn tiến":
                     st.header("📊 Kết quả suy diễn tiến")
                     
@@ -102,12 +101,20 @@ def main():
                     st.header("💡 Giải thích")
                     display_explanation(applied_rules, "forward")
 
-                # Backward chaining results
-                elif mode == "Suy diễn lùi" and prove_button:
+                # Backward chaining mode - Chạy trực tiếp khi có goal
+                elif mode == "Suy diễn lùi" and goal:
                     st.header("🎯 Kết quả chứng minh")
                     
                     with st.spinner("🔄 Đang chứng minh..."):
+                        # Gọi trực tiếp prove_goal như trong file engine
                         goal_result = system.prove_goal(goal, measurements)
+                        
+                        st.write("**Debug - Goal Result:**")
+                        st.json({
+                            'goal': goal_result['goal'],
+                            'satisfied': goal_result['satisfied'],
+                            'proof_keys': list(goal_result['proof'].keys())
+                        })
                         
                         # Hiển thị kết quả tổng quan
                         if goal_result['satisfied']:
@@ -117,10 +124,11 @@ def main():
                             st.error(f"❌ **Không thể chứng minh mục tiêu:** {goal_options[goal]}")
                         
                         # Hiển thị thống kê
-                        col1, col2 = st.columns(2)
-                        with col1:
-                            st.metric("Độ sâu chứng minh", goal_result['proof'].get('depth', 0))
-                        with col2:
+                        col_stat1, col_stat2 = st.columns(2)
+                        with col_stat1:
+                            depth = goal_result['proof'].get('depth', 0)
+                            st.metric("Độ sâu chứng minh", depth)
+                        with col_stat2:
                             rules_used = len([r for r in str(goal_result['explanation']).split('\n') if '📋' in r])
                             st.metric("Số quy tắc sử dụng", rules_used)
                         
@@ -128,17 +136,20 @@ def main():
                         st.markdown("---")
                         st.subheader("🌳 Cây chứng minh chi tiết")
                         with st.expander("Xem các bước chứng minh", expanded=True):
+                            st.write("**Proof Object:**")
+                            st.json(goal_result['proof'])
+                            
+                            st.write("**Cây chứng minh:**")
                             display_proof_tree(goal_result['proof'])
                             
                             if not goal_result['satisfied']:
                                 st.info("💡 Gợi ý: Kiểm tra lại các dữ liệu đầu vào hoặc thử với mục tiêu khác")
                         
-                        # Hiển thị giải thích
+                        # Hiển thị giải thích text
                         st.markdown("---")
                         st.header("💡 Giải thích quá trình chứng minh")
-                        display_explanation(goal_result['proof'], "backward")
-        else:
-            st.info("👈 Vui lòng nhập dữ liệu đầu vào để bắt đầu phân tích")
+                        with st.expander("Xem giải thích chi tiết", expanded=True):
+                            st.text(goal_result['explanation'])
 
 if __name__ == "__main__":
     main()
