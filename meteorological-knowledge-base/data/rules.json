@@ -1,0 +1,424 @@
+{
+  "rules": [
+    {
+      "id": "R01",
+      "antecedents": ["pressure_low"],
+      "consequent": "air_converging",
+      "probability": 0.9,
+      "note": "Áp suất thấp thường gây ra sự hội tụ không khí"
+    },
+    {
+      "id": "R02",
+      "antecedents": ["pressure_high"],
+      "consequent": "stable_air",
+      "probability": 0.9,
+      "note": "Áp suất cao → điều kiện ổn định hơn"
+    },
+    {
+      "id": "R03",
+      "antecedents": ["pressure_falling"],
+      "consequent": "approaching_low_pressure",
+      "probability": 0.85,
+      "note": "Áp suất giảm cho thấy hệ thống áp suất thấp đang đến gần"
+    },
+    {
+      "id": "R04",
+      "antecedents": ["pressure_rising"],
+      "consequent": "approaching_high_pressure",
+      "probability": 0.85,
+      "note": "Áp suất tăng cho thấy hệ áp suất cao đang đến gần"
+    },
+    {
+      "id": "R05",
+      "antecedents": ["humidity_high"],
+      "consequent": "moist_boundary_layer",
+      "probability": 0.9,
+      "note": "Độ ẩm cao tạo lớp biên ẩm"
+    },
+    {
+      "id": "R06",
+      "antecedents": ["dew_point_high"],
+      "consequent": "moist_near_surface",
+      "probability": 0.9,
+      "note": "Điểm sương cao = ẩm gần bề mặt"
+    },
+    {
+      "id": "R07",
+      "antecedents": ["temp_drop_rapid"],
+      "consequent": "instability_increase",
+      "probability": 0.85,
+      "note": "Nhiệt độ giảm nhanh tăng độ bất ổn"
+    },
+    {
+      "id": "R08",
+      "antecedents": ["temp_gradient_strong"],
+      "consequent": "front_present",
+      "probability": 0.8,
+      "note": "Gradient nhiệt độ mạnh = có front"
+    },
+    {
+      "id": "R09",
+      "antecedents": ["front_present", "moist_boundary_layer"],
+      "consequent": "front_precip_potential",
+      "probability": 0.9,
+      "note": "Front + ẩm = khả năng mưa"
+    },
+    {
+      "id": "R10",
+      "antecedents": ["approaching_low_pressure", "moist_boundary_layer"],
+      "consequent": "increased_rain_chance",
+      "probability": 0.85,
+      "note": "Áp thấp đến + ẩm = tăng khả năng mưa"
+    },
+    {
+      "id": "R11",
+      "antecedents": ["air_converging", "moist_near_surface"],
+      "consequent": "cloud_development",
+      "probability": 0.9,
+      "note": "Không khí hội tụ + ẩm = phát triển mây"
+    },
+    {
+      "id": "R12",
+      "antecedents": ["cloud_development", "instability_increase"],
+      "consequent": "showers_possible",
+      "probability": 0.9,
+      "note": "Mây phát triển + bất ổn = có thể mưa rào"
+    },
+    {
+      "id": "R13",
+      "antecedents": ["cloud_development", "lift_strong"],
+      "consequent": "thunderstorm_potential",
+      "probability": 0.9,
+      "note": "Mây + lực nâng mạnh = tiềm năng dông"
+    },
+    {
+      "id": "R14",
+      "antecedents": ["wind_from_sea", "moist_boundary_layer"],
+      "consequent": "sea_breeze_moist",
+      "probability": 0.8,
+      "note": "Gió biển + ẩm = gió biển ẩm"
+    },
+    {
+      "id": "R15",
+      "antecedents": ["sea_breeze_moist", "instability_increase"],
+      "consequent": "afternoon_showers_likely",
+      "probability": 0.85,
+      "note": "Gió biển ẩm + bất ổn = mưa chiều"
+    },
+    {
+      "id": "R16",
+      "antecedents": ["gusty_winds", "pressure_falling"],
+      "consequent": "front_approaching",
+      "probability": 0.8,
+      "note": "Gió giật + áp suất giảm = front đang đến"
+    },
+    {
+      "id": "R17",
+      "antecedents": ["wind_convergence"],
+      "consequent": "lift_present",
+      "probability": 0.85,
+      "note": "Gió hội tụ = có lực nâng"
+    },
+    {
+      "id": "R18",
+      "antecedents": ["lift_present", "moist_boundary_layer"],
+      "consequent": "cloud_development",
+      "probability": 0.9,
+      "note": "Lực nâng + ẩm = phát triển mây"
+    },
+    {
+      "id": "R19",
+      "antecedents": ["high_temp", "high_humidity"],
+      "consequent": "heat_index_high",
+      "probability": 0.9,
+      "note": "Nhiệt độ cao + độ ẩm cao = chỉ số nhiệt cao"
+    },
+    {
+      "id": "R20",
+      "antecedents": ["low_temp", "dew_point_near_temp"],
+      "consequent": "frost_risk",
+      "probability": 0.9,
+      "note": "Nhiệt độ thấp + điểm sương gần = nguy cơ sương giá"
+    },
+    {
+      "id": "R21",
+      "antecedents": ["clear_night", "low_temp"],
+      "consequent": "radiational_cooling",
+      "probability": 0.85,
+      "note": "Đêm quang đãng + nhiệt độ thấp = bức xạ làm lạnh"
+    },
+    {
+      "id": "R22",
+      "antecedents": ["radiational_cooling", "dew_point_low"],
+      "consequent": "frost_possible",
+      "probability": 0.8,
+      "note": "Bức xạ làm lạnh + điểm sương thấp = có thể sương giá"
+    },
+    {
+      "id": "R23",
+      "antecedents": ["calm_winds", "high_humidity", "cooling_night"],
+      "consequent": "fog_possible",
+      "probability": 0.9,
+      "note": "Gió yên + ẩm cao + đêm lạnh = có thể sương mù"
+    },
+    {
+      "id": "R24",
+      "antecedents": ["fog_possible", "dense_moist_layer"],
+      "consequent": "dense_fog",
+      "probability": 0.85,
+      "note": "Có sương mù + lớp ẩm dày = sương mù dày đặc"
+    },
+    {
+      "id": "R25",
+      "antecedents": ["moist_near_surface", "cooling_night"],
+      "consequent": "low_cloud_or_fog",
+      "probability": 0.9,
+      "note": "Ẩm gần mặt + đêm lạnh = mây thấp/sương mù"
+    },
+    {
+      "id": "R26",
+      "antecedents": ["instability_increase", "shear_moderate"],
+      "consequent": "supercell_potential",
+      "probability": 0.5,
+      "note": "Bất ổn + wind shear = tiềm năng supercell"
+    },
+    {
+      "id": "R27",
+      "antecedents": ["instability_increase", "lift_strong", "moist_boundary_layer"],
+      "consequent": "severe_thunderstorm_possible",
+      "probability": 0.85,
+      "note": "Bất ổn + lực nâng + ẩm = dông mạnh"
+    },
+    {
+      "id": "R28",
+      "antecedents": ["severe_thunderstorm_possible", "gusty_winds"],
+      "consequent": "damaging_wind_risk",
+      "probability": 0.8,
+      "note": "Dông mạnh + gió giật = nguy cơ gió phá hoại"
+    },
+    {
+      "id": "R29",
+      "antecedents": ["severe_thunderstorm_possible", "large_hail_indicators"],
+      "consequent": "hail_possible",
+      "probability": 0.75,
+      "note": "Dông mạnh + chỉ báo mưa đá = có thể mưa đá"
+    },
+    {
+      "id": "R30",
+      "antecedents": ["temp_at_surface_below_0", "moist_boundary_layer"],
+      "consequent": "snow_possible",
+      "probability": 0.9,
+      "note": "Nhiệt độ <0°C + ẩm = có thể tuyết"
+    },
+    {
+      "id": "R31",
+      "antecedents": ["temp_profile_warm_above_cold_below", "moist_boundary_layer"],
+      "consequent": "freezing_rain_possible",
+      "probability": 0.85,
+      "note": "Profile nhiệt đặc biệt = mưa đóng băng"
+    },
+    {
+      "id": "R32",
+      "antecedents": ["cold_advection", "moist_boundary_layer"],
+      "consequent": "wintry_mixing_possible",
+      "probability": 0.8,
+      "note": "Chuyển vận lạnh + ẩm = trộn mùa đông"
+    },
+    {
+      "id": "R33",
+      "antecedents": ["sea_surface_temp_high", "low_pressure"],
+      "consequent": "tropical_development_potential",
+      "probability": 0.6,
+      "note": "Nhiệt độ mặt biển cao + áp thấp = phát triển nhiệt đới"
+    },
+    {
+      "id": "R34",
+      "antecedents": ["tropical_development_potential", "low_shear"],
+      "consequent": "tropical_cyclone_possible",
+      "probability": 0.6,
+      "note": "Phát triển nhiệt đới + shear thấp = xoáy nhiệt đới"
+    },
+    {
+      "id": "R35",
+      "antecedents": ["orographic_lift", "moist_boundary_layer"],
+      "consequent": "mountain_precip_enhanced",
+      "probability": 0.9,
+      "note": "Nâng địa hình + ẩm = mưa núi tăng"
+    },
+    {
+      "id": "R36",
+      "antecedents": ["urban_heat_island", "night"],
+      "consequent": "temp_min_elevated",
+      "probability": 0.8,
+      "note": "Đảo nhiệt đô thị + đêm = nhiệt độ tối thiểu cao"
+    },
+    {
+      "id": "R37",
+      "antecedents": ["lake_effect_fetch", "cold_air_over_warm_water"],
+      "consequent": "lake_effect_snow_possible",
+      "probability": 0.9,
+      "note": "Hiệu ứng hồ = tuyết hiệu ứng hồ"
+    },
+    {
+      "id": "R38",
+      "antecedents": ["solar_heating", "moist_boundary_layer"],
+      "consequent": "daytime_instability",
+      "probability": 0.9,
+      "note": "Nắng + ẩm = bất ổn ban ngày"
+    },
+    {
+      "id": "R39",
+      "antecedents": ["daytime_instability", "sea_breeze_moist"],
+      "consequent": "afternoon_scattered_showers",
+      "probability": 0.85,
+      "note": "Bất ổn ban ngày + gió biển = mưa rào chiều"
+    },
+    {
+      "id": "R40",
+      "antecedents": ["increased_rain_chance"],
+      "consequent": "likely_rain",
+      "probability": 0.8,
+      "note": "Tăng khả năng mưa = có thể mưa"
+    },
+    {
+      "id": "R41",
+      "antecedents": ["showers_possible"],
+      "consequent": "possible_showers",
+      "probability": 0.9,
+      "note": "Có thể mưa rào"
+    },
+    {
+      "id": "R42",
+      "antecedents": ["thunderstorm_potential"],
+      "consequent": "possible_thunderstorms",
+      "probability": 0.85,
+      "note": "Tiềm năng dông = có thể dông"
+    },
+    {
+      "id": "R43",
+      "antecedents": ["afternoon_showers_likely"],
+      "consequent": "likely_afternoon_showers",
+      "probability": 0.9,
+      "note": "Có thể mưa chiều"
+    },
+    {
+      "id": "R44",
+      "antecedents": ["dense_fog"],
+      "consequent": "reduced_visibility",
+      "probability": 0.95,
+      "note": "Sương mù dày = giảm tầm nhìn"
+    },
+    {
+      "id": "R45",
+      "antecedents": ["heat_index_high"],
+      "consequent": "heat_alert",
+      "probability": 0.9,
+      "note": "Chỉ số nhiệt cao = cảnh báo nóng"
+    },
+    {
+      "id": "R46",
+      "antecedents": ["frost_possible"],
+      "consequent": "frost_alert",
+      "probability": 0.85,
+      "note": "Có thể sương giá = cảnh báo sương giá"
+    },
+    {
+      "id": "R47",
+      "antecedents": ["snow_possible"],
+      "consequent": "snow_alert",
+      "probability": 0.9,
+      "note": "Có thể tuyết = cảnh báo tuyết"
+    },
+    {
+      "id": "R48",
+      "antecedents": ["hail_possible"],
+      "consequent": "hail_alert",
+      "probability": 0.8,
+      "note": "Có thể mưa đá = cảnh báo mưa đá"
+    },
+    {
+      "id": "R49",
+      "antecedents": ["damaging_wind_risk"],
+      "consequent": "wind_alert",
+      "probability": 0.85,
+      "note": "Nguy cơ gió = cảnh báo gió"
+    },
+    {
+      "id": "R50",
+      "antecedents": ["tropical_cyclone_possible"],
+      "consequent": "tropical_cyclone_alert",
+      "probability": 0.7,
+      "note": "Có thể xoáy nhiệt đới = cảnh báo bão"
+    },
+    {
+      "id": "R51",
+      "antecedents": ["approaching_low_pressure", "wind_from_sea"],
+      "consequent": "moist_onshore_flow",
+      "probability": 0.85,
+      "note": "Áp thấp đến + gió biển = luồng ẩm từ biển"
+    },
+    {
+      "id": "R52",
+      "antecedents": ["moist_onshore_flow", "front_present"],
+      "consequent": "front_precip_potential",
+      "probability": 0.9,
+      "note": "Luồng ẩm + front = khả năng mưa front"
+    },
+    {
+      "id": "R53",
+      "antecedents": ["moist_onshore_flow", "lift_present"],
+      "consequent": "cloud_development",
+      "probability": 0.9,
+      "note": "Luồng ẩm + lực nâng = phát triển mây"
+    },
+    {
+      "id": "R54",
+      "antecedents": ["cloud_development", "stable_air"],
+      "consequent": "stratus_layer_likely",
+      "probability": 0.8,
+      "note": "Phát triển mây + không khí ổn định = tầng stratus"
+    },
+    {
+      "id": "R55",
+      "antecedents": ["stratus_layer_likely", "cooling_night"],
+      "consequent": "fog_possible",
+      "probability": 0.85,
+      "note": "Tầng stratus + đêm lạnh = có thể sương mù"
+    },
+    {
+      "id": "R56",
+      "antecedents": ["clear_sky", "calm_winds", "night"],
+      "consequent": "cooling_night",
+      "probability": 0.9,
+      "note": "Trời quang + gió yên + đêm = đêm lạnh"
+    },
+    {
+      "id": "R57",
+      "antecedents": ["warm_sector", "moist_boundary_layer"],
+      "consequent": "showers_possible",
+      "probability": 0.8,
+      "note": "Khu vực ấm + ẩm = có thể mưa rào"
+    },
+    {
+      "id": "R58",
+      "antecedents": ["cold_front", "moist_boundary_layer"],
+      "consequent": "convective_precip_likely",
+      "probability": 0.85,
+      "note": "Front lạnh + ẩm = mưa đối lưu"
+    },
+    {
+      "id": "R59",
+      "antecedents": ["occluded_front", "moist_boundary_layer"],
+      "consequent": "widespread_precip_likely",
+      "probability": 0.9,
+      "note": "Front bị che + ẩm = mưa rộng"
+    },
+    {
+      "id": "R60",
+      "antecedents": ["pressure_falling", "humidity_high", "temp_drop_rapid"],
+      "consequent": "rapid_weather_change",
+      "probability": 0.9,
+      "note": "Áp suất giảm + ẩm cao + nhiệt độ giảm = thời tiết thay đổi nhanh"
+    }
+  ]
+}

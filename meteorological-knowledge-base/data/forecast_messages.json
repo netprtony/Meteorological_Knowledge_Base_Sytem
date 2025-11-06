@@ -1,0 +1,104 @@
+{
+  "alert_messages": {
+    "likely_rain": {
+      "icon": "🌧️",
+      "message": "Có khả năng cao sẽ mưa."
+    },
+    "possible_showers": {
+      "icon": "🌦️",
+      "message": "Có khả năng xuất hiện mưa rào hoặc mưa rải rác."
+    },
+    "showers_possible": {
+      "icon": "🌦️",
+      "message": "Có khả năng xuất hiện mưa rào."
+    },
+    "likely_afternoon_showers": {
+      "icon": "⛈️",
+      "message": "Khả năng cao có mưa rào vào buổi chiều."
+    },
+    "possible_thunderstorms": {
+      "icon": "⛈️",
+      "message": "Có khả năng xuất hiện dông/giông."
+    },
+    "thunderstorm_potential": {
+      "icon": "⛈️",
+      "message": "Có tiềm năng xuất hiện dông."
+    },
+    "dense_fog": {
+      "icon": "🌫️",
+      "message": "Sương mù dày đặc, tầm nhìn bị hạn chế."
+    },
+    "fog_possible": {
+      "icon": "🌫️",
+      "message": "Có khả năng xuất hiện sương mù."
+    },
+    "heat_alert": {
+      "icon": "🌡️",
+      "message": "Cảnh báo nóng - chỉ số nhiệt cao, chú ý phòng tránh."
+    },
+    "heat_index_high": {
+      "icon": "🌡️",
+      "message": "Chỉ số nhiệt cao, có thể gây khó chịu."
+    },
+    "frost_alert": {
+      "icon": "❄️",
+      "message": "Cảnh báo sương giá - có nguy cơ băng giá."
+    },
+    "frost_possible": {
+      "icon": "❄️",
+      "message": "Có khả năng xuất hiện sương giá."
+    },
+    "snow_alert": {
+      "icon": "🌨️",
+      "message": "Cảnh báo tuyết - có khả năng tuyết rơi."
+    },
+    "snow_possible": {
+      "icon": "🌨️",
+      "message": "Có khả năng tuyết rơi."
+    },
+    "wind_alert": {
+      "icon": "💨",
+      "message": "Cảnh báo gió mạnh - đề phòng gió giật."
+    },
+    "damaging_wind_risk": {
+      "icon": "💨",
+      "message": "Nguy cơ gió phá hoại, cần đề phòng."
+    },
+    "tropical_cyclone_alert": {
+      "icon": "🌀",
+      "message": "Cảnh báo xoáy nhiệt đới/bão."
+    },
+    "reduced_visibility": {
+      "icon": "👁️",
+      "message": "Tầm nhìn bị giảm do sương mù hoặc mây thấp."
+    },
+    "hail_alert": {
+      "icon": "🧊",
+      "message": "Cảnh báo mưa đá."
+    }
+  },
+  "additional_alerts": {
+    "rapid_weather_change": {
+      "icon": "⚠️",
+      "message": "Thời tiết có thể thay đổi nhanh chóng."
+    },
+    "severe_thunderstorm_possible": {
+      "icon": "⚠️",
+      "message": "Có khả năng xuất hiện dông mạnh."
+    },
+    "convective_precip_likely": {
+      "icon": "🌧️",
+      "message": "Khả năng cao có mưa đối lưu."
+    }
+  },
+  "default_messages": {
+    "stable": {
+      "icon": "☀️",
+      "message": "Thời tiết ổn định, không có hiện tượng đáng chú ý."
+    },
+    "no_alerts": {
+      "icon": "✅",
+      "message": "Không có hiện tượng thời tiết đáng chú ý theo dữ liệu đầu vào."
+    }
+  }
+}

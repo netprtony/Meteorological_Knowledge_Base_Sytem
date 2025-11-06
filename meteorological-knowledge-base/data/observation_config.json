@@ -1,0 +1,125 @@
+{
+  "observation_mappings": {
+    "pressure": {
+      "low_threshold": 1005,
+      "high_threshold": 1020,
+      "facts": {
+        "below_low": ["pressure_low", "low_pressure"],
+        "above_high": ["pressure_high"]
+      }
+    },
+    "temperature": {
+      "high_threshold": 30,
+      "low_threshold": 0,
+      "facts": {
+        "above_high": ["high_temp"],
+        "below_low": ["low_temp", "temp_at_surface_below_0"]
+      }
+    },
+    "dew_point": {
+      "high_threshold": 18,
+      "low_threshold": 0,
+      "temp_dew_diff_threshold": 1.5,
+      "facts": {
+        "above_high": ["dew_point_high"],
+        "below_low": ["dew_point_low"],
+        "near_temp": ["dew_point_near_temp"]
+      }
+    },
+    "humidity": {
+      "high_threshold": 75,
+      "low_threshold": 30,
+      "facts": {
+        "above_high": ["humidity_high", "high_humidity"],
+        "below_low": ["humidity_low"]
+      }
+    },
+    "wind_speed": {
+      "gusty_threshold": 10,
+      "calm_threshold": 2,
+      "facts": {
+        "above_gusty": ["gusty_winds"],
+        "below_calm": ["calm_winds"]
+      }
+    },
+    "cloud_cover": {
+      "cloudy_threshold": 70,
+      "clear_threshold": 10,
+      "facts": {
+        "above_cloudy": ["cloud_development"],
+        "below_clear": ["clear_sky"]
+      }
+    },
+    "sea_surface_temp": {
+      "high_threshold": 28,
+      "facts": {
+        "above_high": ["sea_surface_temp_high"]
+      }
+    },
+    "temperature_change": {
+      "rapid_drop_threshold": -2,
+      "facts": {
+        "rapid_drop": ["temp_drop_rapid"]
+      }
+    },
+    "temperature_gradient": {
+      "strong_threshold": 6,
+      "facts": {
+        "strong": ["temp_gradient_strong"]
+      }
+    },
+    "wind_shear": {
+      "strong_threshold": 20,
+      "moderate_threshold": 10,
+      "low_threshold": 5,
+      "facts": {
+        "strong": ["shear_strong"],
+        "moderate": ["shear_moderate"],
+        "low": ["low_shear"]
+      }
+    },
+    "lift": {
+      "strong_threshold": 1.0,
+      "present_threshold": 0.5,
+      "facts": {
+        "strong": ["lift_strong"],
+        "present": ["lift_present"]
+      }
+    }
+  },
+  "wind_directions": {
+    "sea": ["wind_from_sea"],
+    "onshore": ["wind_from_sea"]
+  },
+  "boolean_flags": {
+    "wind_convergence": ["wind_convergence"],
+    "orographic": ["orographic_lift"],
+    "urban_heat_island": ["urban_heat_island"],
+    "lake_effect": ["lake_effect_fetch"],
+    "cold_advection": ["cold_advection"],
+    "cold_front": ["cold_front"],
+    "occluded_front": ["occluded_front"],
+    "warm_sector": ["warm_sector"]
+  },
+  "time_conditions": {
+    "day": {
+      "base_facts": ["day"],
+      "with_sun": {
+        "cloud_threshold": 50,
+        "facts": ["solar_heating"]
+      }
+    },
+    "night": {
+      "base_facts": ["night"],
+      "clear_night": {
+        "cloud_threshold": 30,
+        "facts": ["clear_night"]
+      },
+      "cooling_night": {
+        "wind_threshold": 2,
+        "humidity_threshold": 80,
+        "facts": ["cooling_night"]
+      }
+    }
+  }
+}
