@@ -452,14 +452,17 @@ class ForecastSummarizer:
 class WeatherInferenceSystem:
     """Main weather inference system"""
     
-    def __init__(self, rules_file: str = 'rules.json', 
-                 obs_config_file: str = 'observation_config.json',
-                 forecast_msg_file: str = 'forecast_messages.json'):
-        self.kb = KnowledgeBase(rules_file)
-        self.obs_processor = ObservationProcessor(obs_config_file)
+    def __init__(self, 
+                 rules_file: str = '../config/rules.json', 
+                 obs_config_file: str = '../config/observation_config.json',
+                 forecast_msg_file: str = '../config/forecast_messages.json'):
+        # Convert relative paths to absolute paths
+        base_dir = Path(__file__).parent
+        self.kb = KnowledgeBase(str(base_dir / rules_file))
+        self.obs_processor = ObservationProcessor(str(base_dir / obs_config_file))
         self.inference_engine = InferenceEngine(self.kb)
         self.explainer = ExplanationModule()
-        self.summarizer = ForecastSummarizer(forecast_msg_file)
+        self.summarizer = ForecastSummarizer(str(base_dir / forecast_msg_file))
     
     def analyze(self, measurements: Dict[str, Any]) -> Dict[str, Any]:
         """Analyze weather measurements and return results"""

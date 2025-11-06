@@ -271,73 +271,63 @@ def forward_chain(initial_facts: Set[str]) -> Tuple[Set[str], List[Tuple[str, Ru
 # ------------------------
 # Backward chaining - IMPROVED VERSION
 # ------------------------
-def backward_chain(goal: str, facts: Set[str], seen_goals=None, depth=0, max_depth=20) -> Tuple[bool, Any]:
-    """Suy diễn lùi: chứng minh một mục tiêu từ các sự kiện đã biết.
-    
-    CÁCH HOẠT ĐỘNG:
-    1. Nếu goal đã có trong facts -> trả về True
-    2. Tìm tất cả các luật có thể suy ra goal
-    3. Với mỗi luật, thử chứng minh TẤT CẢ các tiền đề
-    4. Nếu tất cả tiền đề được chứng minh -> goal được chứng minh
-    """
-    # Khởi tạo seen_goals để tránh vòng lặp
+def backward_chain(goal: str, facts: Set[str], seen_goals=None, depth=0, max_depth=20) -> Tuple[bool, Dict[str, Any]]:
+    """Backward chaining to prove a goal"""
     if seen_goals is None:
         seen_goals = set()
     
-    # Kiểm tra độ sâu tối đa
+    # Check max recursion depth
     if depth > max_depth:
         return False, {'goal': goal, 'error': 'max_depth_exceeded'}
     
-    # Kiểm tra vòng lặp
-    if goal in seen_goals:
-        return False, {'goal': goal, 'error': 'circular_dependency'}
-    
-    # Nếu mục tiêu đã có trong các sự kiện đã biết
+    # If goal is already a fact, return True
     if goal in facts:
-        return True, {'fact': goal, 'depth': depth}
+        return True, {'fact': goal}
+        
+    # If we've seen this goal before, avoid cycles
+    if goal in seen_goals:
+        return False, {'goal': goal, 'error': 'cyclic_reference'}
+        
+    # Track this goal
+    seen_goals_copy = seen_goals | {goal}
     
-    # Thêm goal vào seen_goals
-    seen_goals_copy = seen_goals.copy()
-    seen_goals_copy.add(goal)
-    
-    # Tìm các luật có thể suy ra mục tiêu
-    supporting_rules = [r for r in KB if r.consequent == goal]
+    # Find rules that can prove this goal
+    supporting_rules = [rule for rule in KB if rule.consequent == goal]
     
     if not supporting_rules:
-        return False, {'goal': goal, 'error': 'no_supporting_rules', 'depth': depth}
+        return False, {'goal': goal, 'error': 'no_supporting_rules'}
     
-    # Thử từng luật
+    # Try each rule
     for rule in supporting_rules:
-        all_satisfied = True
         subproofs = []
-        failed_antecedent = None
+        all_antecedents_satisfied = True
         
-        # Thử chứng minh tất cả các tiền đề
-        for ant in rule.antecedents:
-            sat, sub = backward_chain(ant, facts, seen_goals_copy, depth + 1, max_depth)
-            if not sat:
-                all_satisfied = False
-                failed_antecedent = ant
-                break
-            subproofs.append(sub)
-        
-        # Nếu tất cả tiền đề đều thỏa mãn
-        if all_satisfied:
+        # Try to prove all antecedents
+        for antecedent in rule.antecedents:
+            antecedent_satisfied, antecedent_proof = backward_chain(
+                antecedent, facts, seen_goals_copy, depth + 1, max_depth
+            )
+            
+            if not antecedent_satisfied:
+                all_antecedents_satisfied = False
+                return False, {
+                    'rule': rule.id,
+                    'failed_antecedent': antecedent,
+                    'antecedent_proof': antecedent_proof
+                }
+                
+            subproofs.append(antecedent_proof)
+            
+        if all_antecedents_satisfied:
             return True, {
                 'rule': rule.id,
                 'antecedents': rule.antecedents,
-                'consequent': rule.consequent,
+                'consequent': goal,
                 'subproofs': subproofs,
-                'note': rule.note,
-                'depth': depth
+                'note': rule.note
             }
     
-    # Không chứng minh được bằng bất kỳ luật nào
-    return False, {
-        'goal': goal, 
-        'tried_rules': len(supporting_rules),
-        'depth': depth
-    }
+    return False, {'goal': goal, 'error': 'all_rules_failed'}
 
 # ------------------------
 # Explanation rendering

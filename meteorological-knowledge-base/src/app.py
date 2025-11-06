@@ -1,22 +1,9 @@
 import streamlit as st
-import sys
 from pathlib import Path
-
-# Thêm thư mục hiện tại vào path
-current_dir = Path(__file__).parent
-sys.path.insert(0, str(current_dir))
-
-# Import trực tiếp từ main.py trong cùng thư mục
-from main import (
-    observations_from_measurements, 
-    forward_chain, 
-    backward_chain,
-    summarize_forecast
-)
+from weather_inference_engine import WeatherInferenceSystem
 from components.input_form import input_form
-from components.results_display import display_results
+from components.results_display import display_results, display_proof_tree
 from components.explanation_view import display_explanation
-from utils.translations import translate
 
 def main():
     st.set_page_config(
@@ -24,120 +11,134 @@ def main():
         page_icon="🌤️",
         layout="wide"
     )
+
+    # Initialize system
+    system = WeatherInferenceSystem()
     
-    st.title("🌤️ " + translate("title"))
+    # Header
+    st.title("🌤️ Hệ thống suy diễn khí tượng")
     st.markdown("---")
-    
-    # Sidebar for navigation
+
+    # Sidebar
     with st.sidebar:
-        st.header(translate("navigation"))
+        st.header("⚙️ Điều hướng")
         mode = st.radio(
-            translate("select_mode"),
-            [translate("forward_chain"), translate("backward_chain")]
+            "Chọn chế độ suy diễn",
+            ["Suy diễn tiến", "Suy diễn lùi"]
         )
-        
-        st.markdown("---")
-        st.markdown("### 📖 Hướng dẫn")
-        st.markdown("""
-        **Suy diễn tiến (Forward):**
-        - Từ dữ liệu đầu vào → suy ra kết luận
-        - Phù hợp để phân tích tổng quan
-        
-        **Suy diễn lùi (Backward):**
-        - Chứng minh một mục tiêu cụ thể
-        - Phù hợp để kiểm tra giả thuyết
-        """)
-    
-    # Main content
+
+    # Main content layout
     col1, col2 = st.columns([1, 1])
-    
+
     with col1:
-        st.header(translate("input_data"))
+        st.header("📝 Dữ liệu đầu vào")
         measurements = input_form()
-    
+
+        # Goal selection for backward chaining
+        if mode == "Suy diễn lùi":
+            st.markdown("---")
+            st.header("🎯 Chọn mục tiêu")
+            
+            goal_options = {
+                'likely_rain': '🌧️ Khả năng mưa cao',
+                'thunderstorm_potential': '⛈️ Tiềm năng dông',
+                'fog_possible': '🌫️ Có thể có sương mù',
+                'snow_possible': '🌨️ Có thể có tuyết',
+                'frost_possible': '❄️ Có thể có sương giá',
+                'heat_alert': '🌡️ Cảnh báo nóng',
+                'showers_possible': '🌦️ Có thể mưa rào',
+                'possible_thunderstorms': '⛈️ Có thể có dông'
+            }
+            
+            goal = st.selectbox(
+                "Chọn mục tiêu cần chứng minh",
+                options=list(goal_options.keys()),
+                format_func=lambda x: goal_options[x]
+            )
+            
+            prove_button = st.button(
+                "🔍 Chứng minh",
+                type="primary",
+                use_container_width=True
+            )
+
     with col2:
         if measurements:
-            # Convert measurements to facts
-            st.info("🔄 Đang xử lý dữ liệu...")
-            facts = observations_from_measurements(measurements)
-            
-            # Display initial facts
-            with st.expander("📋 Các sự kiện ban đầu được nhận diện", expanded=False):
-                if facts:
-                    cols = st.columns(2)
-                    fact_list = sorted(list(facts))
-                    for idx, fact in enumerate(fact_list):
-                        with cols[idx % 2]:
-                            st.markdown(f"✓ `{fact}`")
-                else:
-                    st.warning("Không có sự kiện nào được nhận diện từ dữ liệu đầu vào.")
-            
-            st.markdown("---")
-            
-            if mode == translate("forward_chain"):
-                st.header(translate("forward_results"))
-                
-                # Perform forward chaining
-                derived_facts, applied_rules = forward_chain(facts)
-                
-                # Display results
-                display_results(derived_facts, applied_rules)
-                
-                # Display forecast summary
+            with st.spinner("🔄 Đang xử lý dữ liệu..."):
+                # Process measurements
+                result = system.analyze(measurements)
+                facts = set(result['initial_facts'])
+
+                # Display initial facts
+                with st.expander("📋 Các sự kiện ban đầu", expanded=False):
+                    if facts:
+                        cols = st.columns(2)
+                        fact_list = sorted(list(facts))
+                        for idx, fact in enumerate(fact_list):
+                            with cols[idx % 2]:
+                                st.markdown(f"✓ `{fact}`")
+                    else:
+                        st.warning("Không có sự kiện nào được nhận diện.")
+
                 st.markdown("---")
-                st.subheader("📊 " + translate("forecast_summary"))
-                forecast = summarize_forecast(derived_facts, applied_rules)
-                
-                if forecast:
-                    for msg in forecast:
-                        st.info(msg)
-                else:
-                    st.success("✅ Không có cảnh báo đặc biệt.")
-                
-                # Display explanation
-                st.markdown("---")
-                st.header(translate("explanation"))
-                display_explanation(applied_rules, "forward")
-                
-            else:  # Backward chaining
-                st.header(translate("backward_results"))
-                
-                # Goal selection
-                goal_options = {
-                    'likely_rain': '🌧️ Khả năng mưa cao',
-                    'thunderstorm_potential': '⛈️ Tiềm năng dông',
-                    'fog_possible': '🌫️ Có thể có sương mù',
-                    'snow_possible': '🌨️ Có thể có tuyết',
-                    'frost_possible': '❄️ Có thể có sương giá',
-                    'heat_alert': '🌡️ Cảnh báo nóng',
-                    'showers_possible': '🌦️ Có thể mưa rào',
-                    'possible_thunderstorms': '⛈️ Có thể có dông'
-                }
-                
-                goal = st.selectbox(
-                    translate("select_goal"),
-                    options=list(goal_options.keys()),
-                    format_func=lambda x: goal_options[x]
-                )
-                
-                col_btn1, col_btn2, col_btn3 = st.columns([1, 1, 2])
-                with col_btn1:
-                    prove_button = st.button(translate("prove_goal"), type="primary", use_container_width=True)
-                
-                if prove_button:
-                    # Perform backward chaining
-                    satisfied, proof = backward_chain(goal, facts)
+
+                # Forward chaining results
+                if mode == "Suy diễn tiến":
+                    st.header("📊 Kết quả suy diễn tiến")
                     
-                    # Display results
+                    # Display derived facts
+                    derived_facts = set(result['derived_facts'])
+                    applied_rules = result['applied_rules']
+                    display_results(derived_facts, applied_rules)
+
+                    # Display forecast
                     st.markdown("---")
-                    display_results(None, None, satisfied, proof, goal)
-                    
+                    st.subheader("🔮 Dự báo")
+                    for msg in result['forecast']:
+                        st.info(msg)
+
                     # Display explanation
                     st.markdown("---")
-                    st.header(translate("explanation"))
-                    display_explanation(proof, "backward")
+                    st.header("💡 Giải thích")
+                    display_explanation(applied_rules, "forward")
+
+                # Backward chaining results
+                elif mode == "Suy diễn lùi" and prove_button:
+                    st.header("🎯 Kết quả chứng minh")
+                    
+                    with st.spinner("🔄 Đang chứng minh..."):
+                        goal_result = system.prove_goal(goal, measurements)
+                        
+                        # Hiển thị kết quả tổng quan
+                        if goal_result['satisfied']:
+                            st.success(f"✅ **Đã chứng minh được mục tiêu:** {goal_options[goal]}")
+                            st.balloons()
+                        else:
+                            st.error(f"❌ **Không thể chứng minh mục tiêu:** {goal_options[goal]}")
+                        
+                        # Hiển thị thống kê
+                        col1, col2 = st.columns(2)
+                        with col1:
+                            st.metric("Độ sâu chứng minh", goal_result['proof'].get('depth', 0))
+                        with col2:
+                            rules_used = len([r for r in str(goal_result['explanation']).split('\n') if '📋' in r])
+                            st.metric("Số quy tắc sử dụng", rules_used)
+                        
+                        # Hiển thị cây chứng minh
+                        st.markdown("---")
+                        st.subheader("🌳 Cây chứng minh chi tiết")
+                        with st.expander("Xem các bước chứng minh", expanded=True):
+                            display_proof_tree(goal_result['proof'])
+                            
+                            if not goal_result['satisfied']:
+                                st.info("💡 Gợi ý: Kiểm tra lại các dữ liệu đầu vào hoặc thử với mục tiêu khác")
+                        
+                        # Hiển thị giải thích
+                        st.markdown("---")
+                        st.header("💡 Giải thích quá trình chứng minh")
+                        display_explanation(goal_result['proof'], "backward")
         else:
-            st.info("👈 Vui lòng nhập dữ liệu và nhấn nút **Phân tích** để bắt đầu.")
+            st.info("👈 Vui lòng nhập dữ liệu đầu vào để bắt đầu phân tích")
 
 if __name__ == "__main__":
     main()
