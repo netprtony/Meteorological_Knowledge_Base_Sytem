@@ -1,6 +1,6 @@
 # Meteorological Knowledge Base
 
-Dự án này là một hệ thống cơ sở tri thức khí tượng và động cơ suy diễn, được xây dựng để cung cấp các dự đoán khí tượng dựa trên các quy tắc và phép suy diễn. Hệ thống sử dụng các quy tắc đơn giản để phân tích các số liệu khí tượng và đưa ra các kết luận.
+Dự án này là một hệ thống cơ sở tri thức khí tượng và động cơ suy diễn, được xây dựng để cung cấp các dự đoán khí tượng dựa trên các quy tắc và phép suy diễn. Hệ thống sử dụng các quy tắc đơn giản để phân tích các số liệu khí tượng và đưa ra các kết luận
 
 ## Cấu trúc Dự án
 
